@@ -1,0 +1,196 @@
+.text-gradient {
+  background: linear-gradient(to right, var(--saffron), var(--green-light));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Landing Page */
+.landing-page {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,0.02)" stroke-width="2" fill="none"/></svg>');
+  background-size: 100px 100px;
+}
+
+.landing-content {
+  text-align: center;
+  padding: 50px 30px;
+  max-width: 600px;
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.ashoka-chakra {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 4px solid var(--navy);
+  position: relative;
+  animation: spin 20s linear infinite;
+}
+
+.ashoka-chakra::before, .ashoka-chakra::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--navy);
+  transform-origin: center;
+}
+
+.ashoka-chakra::before { transform: translateY(-50%) rotate(45deg); }
+.ashoka-chakra::after { transform: translateY(-50%) rotate(-45deg); }
+
+.ashoka-chakra-small {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--navy-light);
+  position: relative;
+}
+.ashoka-chakra-small::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--navy-light);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+.landing-content h1 {
+  font-size: 3.5rem;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  color: var(--white);
+}
+
+.landing-content p {
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.start-btn {
+  font-size: 1.1rem;
+  padding: 14px 32px;
+}
+
+/* Main App Layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  border-radius: 0 0 20px 20px;
+  margin-bottom: 20px;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 10px;
+  background: var(--bg-primary);
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-sans);
+}
+
+.nav-tab:hover {
+  color: var(--text-primary);
+}
+
+.nav-tab.active {
+  background: var(--bg-tertiary);
+  color: var(--white);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.app-main {
+  flex: 1;
+  padding: 20px;
+}
+
+.app-footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border-color);
+  margin-top: auto;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .app-header {
+    flex-direction: column;
+    padding: 15px 20px;
+    gap: 15px;
+  }
+  
+  .nav-tabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .nav-tab {
+    padding: 8px 12px;
+  }
+  
+  .nav-tab span {
+    display: none; /* Hide text on small screens, show only icons */
+  }
+  
+  .landing-content h1 {
+    font-size: 2.5rem;
+  }
+}
